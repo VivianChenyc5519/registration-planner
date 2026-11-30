@@ -13,3 +13,5 @@ export const ALL_CATEGORIES = [
   'Programming',
   'Project',
 ];
+
+export const MAX_ITEMS = 10;

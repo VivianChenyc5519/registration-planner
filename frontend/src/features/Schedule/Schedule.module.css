@@ -1,0 +1,29 @@
+.schedule-page-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  width: 100%;
+  min-width: 0;
+  column-gap: 20px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.schedule-page-calendar {
+  min-width: 0;
+  width: 100%;
+  overflow: auto;
+  /* width: 1200px; */
+  max-width: 100vw;
+  height: 800px;
+  max-height: 90vh;
+}
+
+.schedule-page-cart {
+  min-width: 0;
+  width: 100%;
+}
+
+.schedule-page {
+    max-width: 100%;
+    box-sizing: border-box;
+}

@@ -1,6 +1,7 @@
 import style from "./Course.module.css";
 import type { Course } from "../../types/Course";
 import CourseCard from "./CourseCard";
+import Pagination from "react-js-pagination";
 
 interface CourseListProps {
     courses: Course[];

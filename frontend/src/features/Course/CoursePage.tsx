@@ -14,8 +14,10 @@ import {
   ALL_CAMPUSES,
   ALL_CATEGORIES,
   ALL_PERIODS,
+  MAX_ITEMS,
 } from "../../constants/constants";
 import type DayFilterItem from "../../types/DayFilterItem";
+import Pagination from "react-js-pagination";
 
 type SelectedWeekday = Exclude<DayFilterItem["day"], null>;
 
@@ -34,8 +36,7 @@ function courseHasWeekday(course: Course, weekday: number): boolean {
         (meeting) => meeting.weekday === weekday,
       ) ||
       (course.schedule.additionalDates?.some(
-        (meeting) =>
-          new Date(`${meeting.date}T00:00:00`).getDay() === weekday,
+        (meeting) => new Date(`${meeting.date}T00:00:00`).getDay() === weekday,
       ) ??
         false)
     );
@@ -82,10 +83,7 @@ function matchesTimeOfDay(
   return isAfternoon;
 }
 
-function CheckTimeOfDay(
-  course: Course,
-  selectedDay: DayFilterItem,
-): boolean {
+function CheckTimeOfDay(course: Course, selectedDay: DayFilterItem): boolean {
   const timeOfDay = selectedDay.time;
   if (timeOfDay === null) {
     return true;
@@ -107,8 +105,7 @@ function CheckTimeOfDay(
     return (
       course.schedule.weeklyMeetings.some(
         (meeting) =>
-          (selectedWeekday === null ||
-            meeting.weekday === selectedWeekday) &&
+          (selectedWeekday === null || meeting.weekday === selectedWeekday) &&
           matchesTimeOfDay(meeting.startTime, meeting.endTime, timeOfDay),
       ) ||
       (course.schedule.additionalDates?.some(
@@ -138,8 +135,11 @@ export default function CoursePage() {
   const [selectedCategory, setSelectedCategory] = useState<CourseCategory[]>(
     [],
   );
-  const [searchTerms, setSearchTerms] = useState<string>('');
+  const [searchTerms, setSearchTerms] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
   // const [courses, setCourses] = useState<Course[]>([]);
+
+  const maxItems = MAX_ITEMS; // items per page
 
   const updateDay = (index: number, update: Partial<DayFilterItem>) => {
     setSelectedDays((currentDays) => {
@@ -193,16 +193,24 @@ export default function CoursePage() {
     });
   };
 
+  // const setActivePage = ({page, control}: {page: number, control: string}) {
+  //     setCurrentPage(page);
+
+  // }
+
   const filterCourses = courses.filter((course) => {
-    const matchesSearch = searchTerms.trim() === "" || 
-    [
-      course.code,
-      course.title,
-      course.category,
-      course.campus,
-      course.period,
-      course.instructor,
-    ].some((value) => value.toLowerCase().includes(searchTerms.trim().toLowerCase()));
+    const matchesSearch =
+      searchTerms.trim() === "" ||
+      [
+        course.code,
+        course.title,
+        course.category,
+        course.campus,
+        course.period,
+        course.instructor,
+      ].some((value) =>
+        value.toLowerCase().includes(searchTerms.trim().toLowerCase()),
+      );
     const matchesPeriod =
       selectedPeriods.length === 0 || selectedPeriods.includes(course.period);
     const matchesCampus =
@@ -212,9 +220,7 @@ export default function CoursePage() {
       selectedCategory.includes(course.category);
     const matchesDays =
       selectedDays.length === 0 ||
-      selectedDays.every(
-        (item) => item.day === null && item.time === null,
-      ) ||
+      selectedDays.every((item) => item.day === null && item.time === null) ||
       selectedDays.some((item) => {
         if (item.day === null) {
           return item.time === null ? true : CheckTimeOfDay(course, item);
@@ -230,7 +236,13 @@ export default function CoursePage() {
         return matchesWeekday && CheckTimeOfDay(course, item);
       });
 
-    return matchesSearch && matchesPeriod && matchesCampus && matchesCategory && matchesDays;
+    return (
+      matchesSearch &&
+      matchesPeriod &&
+      matchesCampus &&
+      matchesCategory &&
+      matchesDays
+    );
   });
   // console.debug("filterCourses:", filterCourses);
 
@@ -242,7 +254,9 @@ export default function CoursePage() {
         className={style["course-page-banner"]}
         filterOpen={filterOpen}
         onClickFilterButton={() => setFilterOpen(true)}
-        handleSearch={(term: string) => {setSearchTerms(term);}}
+        handleSearch={(term: string) => {
+          setSearchTerms(term);
+        }}
       />
       {filterOpen && (
         <CourseFilter
@@ -263,7 +277,12 @@ export default function CoursePage() {
           onClose={() => setFilterOpen(false)}
         />
       )}
-      <CourseList className={style["course-page-list"]} courses={filterCourses} />
+      <div className={style["course-page-list"]}>
+        <CourseList
+          courses={filterCourses}
+        />
+        {/* <Pagination activePage={currentPage} itemsCountPerPage={maxItems} totalItemsCount={filterCourses.length} onChange={setCurrentPage}/> */}
+      </div>
     </main>
   );
 }
