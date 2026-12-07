@@ -18,13 +18,13 @@ export default function ReviewBanner() {
   }
   return (
     <Banner
-    //   left={
-    //     <IconButton
-    //       icon={Undo2}
-    //       label="Close filters"
-    //       onClick={() => navigate("/courses")}
-    //     />
-    //   }
+      left={
+        <IconButton
+          icon={Undo2}
+          label="Close filters"
+          onClick={() => navigate("/courses")}
+        />
+      }
       right={
         <>
           <LanguageButton language={language} onClick={onClickLanguageButton} />

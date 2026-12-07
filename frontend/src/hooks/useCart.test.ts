@@ -1,4 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
+import "temporal-polyfill/global";
+import { eventsServicePlugin } from "../services/CalendarService";
 import useCart from "./useCart";
 
 describe("useCart", () => {
@@ -7,11 +9,11 @@ describe("useCart", () => {
     let message: string | null = "not called";
 
     act(() => {
-      message = result.current.addCourse("course-1");
+      message = result.current.addCourse("1");
     });
 
     expect(message).toBeNull();
-    expect(result.current.cartCourses).toEqual(["course-1"]);
+    expect(result.current.cartCourses).toEqual(["1"]);
     expect(result.current.error).toBeNull();
   });
 

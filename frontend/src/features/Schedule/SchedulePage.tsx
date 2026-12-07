@@ -3,13 +3,17 @@ import ScheduleCalendar from "./ScheduleCalendar";
 import style from "./Schedule.module.css";
 import ScheduleCart from "./ScheduleCart";
 
-export default function SchedulePage() {
+interface SchedulePageProps {
+  cartCoursesId: string[];
+}
+
+export default function SchedulePage({ cartCoursesId }: SchedulePageProps) {
   return (
     <main className={style['schedule-page']}>
       <ReviewBanner />
       <div className={style["schedule-page-content"]}>
         <div className={style['schedule-page-calendar']}>
-          <ScheduleCalendar />
+          <ScheduleCalendar cartCoursesId={cartCoursesId} />
         </div>
         <div className={style['schedule-page-cart']}>
           <ScheduleCart />

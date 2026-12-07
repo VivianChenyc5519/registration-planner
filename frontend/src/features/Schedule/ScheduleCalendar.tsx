@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useCalendarApp, ScheduleXCalendar } from "@schedule-x/react";
 import {
   createViewDay,
@@ -7,13 +7,31 @@ import {
   createViewMonthGrid,
   createViewWeek,
 } from "@schedule-x/calendar";
-import { createEventsServicePlugin } from "@schedule-x/events-service";
+import type { CalendarEventExternal } from "@schedule-x/calendar";
+import {
+  eventsServicePlugin,
+  recurrencePlugin,
+} from "../../services/CalendarService";
 import "temporal-polyfill/global";
 import "@schedule-x/theme-default/dist/index.css";
+import { getCourseById } from "../../services/CourseService";
+import courseToCalendarEvents from "../../utility/CourseToEvent";
 
-function ScheduleCalendar() {
-  const eventsService = useState(() => createEventsServicePlugin())[0];
+interface ScheduleCalendarProps {
+  cartCoursesId: string[];
+}
 
+function ScheduleCalendar({ cartCoursesId }: ScheduleCalendarProps) {
+  const events = useMemo<CalendarEventExternal[]>(() => {
+    const cartCourses = cartCoursesId.map((id) => {
+      const course = getCourseById(id);
+      if (!course) {
+        throw new Error(`Course ${id} in the cart was not found`);
+      }
+      return course;
+    });
+    return cartCourses.flatMap(courseToCalendarEvents);
+  }, [cartCoursesId]);
   const calendar = useCalendarApp({
     views: [
       createViewDay(),
@@ -22,21 +40,14 @@ function ScheduleCalendar() {
       createViewMonthGrid(),
       createViewMonthAgenda(),
     ],
-    events: [
-      {
-        id: "1",
-        title: "Event 1",
-        start: Temporal.PlainDate.from('2024-04-20'),
-        end: Temporal.PlainDate.from('2024-04-20'),
-      },
-    ],
-    plugins: [eventsService],
+    events,
+    plugins: [eventsServicePlugin, recurrencePlugin],
   });
 
   useEffect(() => {
     // get all events
-    eventsService.getAll();
-  }, []);
+    eventsServicePlugin.set(events);
+  }, [events]);
 
   return (
     <div>

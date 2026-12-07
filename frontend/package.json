@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@schedule-x/calendar": "^4.9.2",
+    "@schedule-x/event-recurrence": "^4.9.2",
     "@schedule-x/events-service": "^4.9.2",
     "@schedule-x/react": "^4.1.0",
     "@schedule-x/theme-default": "^4.9.2",

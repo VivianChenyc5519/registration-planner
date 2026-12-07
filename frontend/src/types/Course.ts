@@ -46,6 +46,7 @@ export interface Course {
     period: Period;
     campus: string;
     instructor: string;
+    ects: number;
     category: CourseCategory; // single category or multiple ?
     schedule: CourseSchedule;
 }

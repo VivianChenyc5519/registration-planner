@@ -10,7 +10,6 @@ export default function useCart() {
       setError(message);
       return message;
     }
-
     setCartCourses((prev) => prev.includes(id) ? prev : [...prev, id]);
     setError(null);
     return null;
