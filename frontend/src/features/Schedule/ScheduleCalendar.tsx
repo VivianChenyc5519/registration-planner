@@ -42,6 +42,10 @@ function ScheduleCalendar({ cartCoursesId }: ScheduleCalendarProps) {
     ],
     events,
     plugins: [eventsServicePlugin, recurrencePlugin],
+    dayBoundaries: {
+      start: "07:00",
+      end: "22:00",
+    },
   });
 
   useEffect(() => {
