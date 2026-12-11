@@ -5,9 +5,10 @@ import ScheduleCart from "./ScheduleCart";
 
 interface SchedulePageProps {
   cartCoursesId: string[];
+  removeCourseFromCart: (courseId: string) => void;
 }
 
-export default function SchedulePage({ cartCoursesId }: SchedulePageProps) {
+export default function SchedulePage({ cartCoursesId, removeCourseFromCart }: SchedulePageProps) {
   return (
     <main className={style['schedule-page']}>
       <ReviewBanner />
@@ -15,8 +16,8 @@ export default function SchedulePage({ cartCoursesId }: SchedulePageProps) {
         <div className={style['schedule-page-calendar']}>
           <ScheduleCalendar cartCoursesId={cartCoursesId} />
         </div>
-        <div className={style['schedule-page-cart']}>
-          <ScheduleCart />
+        <div>
+          <ScheduleCart cartCoursesId={cartCoursesId} removeCourseFromCart={removeCourseFromCart}/>
         </div>
       </div>
     </main>

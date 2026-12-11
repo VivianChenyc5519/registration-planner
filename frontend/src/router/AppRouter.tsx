@@ -13,7 +13,7 @@ export default function AppRouter() {
             <Route path="/" element={<CoursePage />} />
             <Route path="courses" element={<CoursePage />} />
             <Route path="/courses/:courseId/reviews" element={<CourseReviewPage cartCourse = {cartCourses} addCourseToCart={addCourse} removeCourseFromCart={removeCourse}/>} />
-            <Route path="/schedule" element={<SchedulePage cartCoursesId={cartCourses} />} />
+            <Route path="/schedule" element={<SchedulePage cartCoursesId={cartCourses} removeCourseFromCart={removeCourse}/>} />
         </Routes>
     )
 }

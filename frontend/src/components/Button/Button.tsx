@@ -1,19 +1,20 @@
 import type { ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.css";
 
-type ButtonSize = "s" | "m" | "l";
 type ButtonShape = "rounded" | "circle";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: ButtonSize;
+  width?: number;
+  height?: number;
   shape?: ButtonShape;
   isLoading?: boolean;
   selected?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 export function Button({
-  size = "m",
+  width = 50,
+  height = 50,
   isLoading = false,
   shape = "rounded",
   selected = false,
@@ -21,6 +22,7 @@ export function Button({
   children,
   disabled,
   className,
+  style,
   ...rest
 }: ButtonProps) {
   return (
@@ -29,9 +31,9 @@ export function Button({
       disabled={disabled || isLoading}
       onClick={onClick}
       aria-pressed={selected}
+      style={{ ...style, width, height }}
       className={[
         styles.btn,
-        styles[size],
         styles[shape],
         `${selected ? styles.selected : ""} `,
         className,

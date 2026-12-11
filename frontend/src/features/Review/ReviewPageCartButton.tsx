@@ -13,7 +13,8 @@ export default function ReviewPageCartButton({
 }: ReviewPageCartButtonProps) {
   return (
     <Button
-      size="l"
+      width={100}
+      height={60}
       shape="rounded"
       onClick={() => handleToggle(courseAdded, courseId)}
     >

@@ -22,4 +22,15 @@ describe('Button Component', () => {
         const button = screen.getByRole("button");
         expect(button).toHaveClass(style.selected);
     })
+
+    it("applies the requested pixel width and height", () => {
+        render(
+            <Button width={120} height={48} onClick={() => {}}>Custom size</Button>
+        );
+
+        expect(screen.getByRole("button", { name: "Custom size" })).toHaveStyle({
+            width: "120px",
+            height: "48px",
+        });
+    });
 })

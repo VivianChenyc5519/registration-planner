@@ -79,7 +79,7 @@ function PeriodFilter({ allPeriods, selectedPeriods, onTogglePeriod }: PeriodFil
       <h3 className={style["course-filter-title"]}>Period</h3>
       <div className={style["course-filter-round-buttons"]}>
         {allPeriods.map((period) => (
-          <Button key={period} size="s" shape="circle" selected={selectedPeriods.includes(period)} onClick={() => onTogglePeriod(period)}>
+          <Button key={period} width={40} height={40} shape="circle" selected={selectedPeriods.includes(period)} onClick={() => onTogglePeriod(period)}>
             {period}
           </Button>
         ))}
@@ -100,7 +100,7 @@ function CampusFilter({ allCampus, selectedCampus, onToggleCampus }: CampusFilte
       <h3 className={style["course-filter-title"]}>Campus</h3>
       <div className={style["course-filter-round-buttons"]}>
         {allCampus.map((campus) => (
-          <Button key={campus} size="m" shape="circle" selected={selectedCampus.includes(campus)} onClick={() => onToggleCampus(campus)}>
+          <Button key={campus} width={55} height={55} shape="circle" selected={selectedCampus.includes(campus)} onClick={() => onToggleCampus(campus)}>
             {campus}
           </Button>
         ))}
@@ -121,7 +121,7 @@ function CategoryFilter({ allCategory, selectedCategory, onToggleCategory }: Cat
       <h3 className={style["course-filter-title"]}>Category</h3>
       <div className={style["course-filter-rectangle-buttons"]}>
         {allCategory.map((cat) => (
-          <Button key={cat} size="l" shape="rounded" selected={selectedCategory.includes(cat)} onClick={() => onToggleCategory(cat)}>
+          <Button key={cat} width={100} height={60} shape="rounded" selected={selectedCategory.includes(cat)} onClick={() => onToggleCategory(cat)}>
             {cat}
           </Button>
         ))}

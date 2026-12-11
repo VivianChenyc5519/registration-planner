@@ -1,15 +1,13 @@
 
 /* Base button */
 .btn {
-  width: var(--button-width);
-  height: var(--button-height);
   display: flex;
   align-items: center;
   justify-content: center;
 
   box-sizing: border-box;
   border: 2px solid #333;
-  background-color: #f8e7a8;
+  background-color: #ffffff;
   color: #222;
 
   font-size: 15px;
@@ -21,22 +19,6 @@
               transform 0.2s ease;
 }
 
-/* Sizes */
-.btn.m {
-  --button-width: 50px;
-  --button-height: 50px;
-}
-
-.btn.s {
-  --button-width: 40px;
-  --button-height: 40px;
-}
-
-.btn.l {
-  --button-width: 100px;
-  --button-height: 60px;
-}
-
 /* Shapes */
 .btn.rounded {
   border-radius: 12px;
@@ -45,7 +27,6 @@
 .btn.circle {
   border-radius: 50%;
   aspect-ratio: 1;
-  width: auto;
 }
 
 /* Hover */

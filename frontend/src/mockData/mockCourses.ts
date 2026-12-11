@@ -94,14 +94,14 @@ export const mockCourses: Course[] = [
       weeklyMeetings: [
         {
           weekday: 5,
-          startTime: "8:30",
+          startTime: "08:30",
           endTime: "11:45",
         },
       ],
       additionalDates: [
         {
           date: "2027-06-17",
-          startTime: "8:30",
+          startTime: "08:30",
           endTime: "11:45",
         },
       ],

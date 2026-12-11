@@ -51,7 +51,7 @@ export function LanguageButton({ language, onClick }: LanguageButtonProps) {
 interface IconButtonProps {
   icon: LucideIcon;
   label: string;
-  onClick?: () => void;
+  onClick?: ButtonHTMLAttributes<HTMLButtonElement>["onClick"];
   size?: number;
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
 }
